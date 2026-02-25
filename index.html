@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vimushalan R – ECE Student | Aspiring Software Developer | Premium Portfolio" />
+    <title>VIMUSHALAN R | Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- ═══════════ LOADER ═══════════ -->
+    <div class="loader-wrapper" id="loaderWrapper">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <div class="loader-glow"></div>
+                <span class="logo-vr">VR</span><span class="logo-dot">.</span>
+            </div>
+            <p class="loader-text" id="loaderText">Initializing...</p>
+            <div class="loader-bar-container">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Background Layers -->
+    <div class="bg-mesh"></div>
+    <div class="bg-grid"></div>
+
+    <!-- ═══════════ NAVBAR ═══════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#home" class="nav-logo">
+                <span class="logo-vr">VR</span><span class="logo-dot">.</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active" data-label="Home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-label="About">About</a></li>
+                <li><a href="#skills" class="nav-link" data-label="Skills">Skills</a></li>
+                <li><a href="#projects" class="nav-link" data-label="Projects">Projects</a></li>
+                <li><a href="#achievements" class="nav-link" data-label="Achievements">Achievements</a></li>
+                <li><a href="#certifications" class="nav-link" data-label="Certifications">Certifications</a></li>
+                <li><a href="#contact" class="nav-link" data-label="Contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="menu-btn" id="menuBtn" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section id="home" class="hero">
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+        <div class="hero-glow hero-glow-3"></div>
+
+        <div class="hero-container" id="heroParallax">
+            <!-- Left: Text Content -->
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Available for Internships
+                </div>
+                <p class="hero-greeting">Hello World, I'm</p>
+                <h1 class="hero-name">
+                    <span class="name-line">VIMUSHALAN</span>
+                    <span class="name-accent gradient-text"> R</span>
+                </h1>
+                <div class="hero-role">
+                    <span class="role-prefix">{'</span>
+                    <span class="typed-text" id="typedText"></span>
+                    <span class="cursor-blink">_</span>
+                    <span class="role-suffix">'}</span>
+                </div>
+                <p class="hero-desc">
+                    An ECE student bridging hardware intuition with software execution. I build
+                    <strong class="accent-word">scalable</strong>, <strong class="accent-word">elegant</strong>
+                    solutions — from full-stack web apps to geospatial systems that win national awards.
+                </p>
+                <div class="hero-cta">
+                    <a href="#projects" class="cta-primary magnetic">
+                        <span class="cta-bg"></span>
+                        <i class="fas fa-rocket"></i>
+                        <span>See My Work</span>
+                        <i class="fas fa-arrow-right cta-arrow"></i>
+                    </a>
+                    <a href="resume.pdf" class="cta-secondary magnetic" download>
+                        <i class="fas fa-download"></i>
+                        <span>Resume</span>
+                    </a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://github.com/vimushalan" target="_blank" rel="noopener" class="social-pill"
+                        aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/vimushalan-r-8b1b272a1" target="_blank" rel="noopener"
+                        class="social-pill" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="mailto:vimushalan@gmail.com" class="social-pill" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Avatar -->
+            <div class="hero-avatar-wrap">
+                <div class="avatar-outer-ring ring-1"></div>
+                <div class="avatar-outer-ring ring-2"></div>
+                <div class="avatar-outer-ring ring-3"></div>
+                <div class="avatar-core">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-initials">VR</div>
+                </div>
+                <!-- Orbiting tech icons -->
+                <div class="orbit-track">
+                    <div class="orbit-item" style="--n:0"><i class="fab fa-python"></i></div>
+                    <div class="orbit-item" style="--n:1"><i class="fab fa-java"></i></div>
+                    <div class="orbit-item" style="--n:2"><i class="fab fa-html5"></i></div>
+                    <div class="orbit-item" style="--n:3"><i class="fas fa-database"></i></div>
+                    <div class="orbit-item" style="--n:4"><i class="fab fa-js"></i></div>
+                    <div class="orbit-item" style="--n:5"><i class="fab fa-css3-alt"></i></div>
+                </div>
+                <!-- Stats floating cards -->
+                <div class="stat-float stat-float-1">
+                    <span class="sf-num">8.58</span>
+                    <span class="sf-label">CGPA</span>
+                </div>
+                <div class="stat-float stat-float-2">
+                    <i class="fas fa-trophy"></i>
+                    <span class="sf-label">IIT Bombay Winner</span>
+                </div>
+            </div>
+        </div>
+
+        <a href="#about" class="scroll-hint">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-line"></div>
+        </a>
+    </section>
+
+    <!-- ═══════════ ABOUT ═══════════ -->
+    <section id="about" class="section">
+        <div class="section-orb"></div>
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Who I Am</span>
+                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+                <p class="section-sub">A passionate learner building meaningful technology at the intersection of ECE
+                    and software.</p>
+            </div>
+
+            <div class="about-layout">
+                <!-- Text Side -->
+                <div class="about-content reveal">
+                    <div class="about-paragraphs">
+                        <p>I'm pursuing <strong>B.E. Electronics and Communication Engineering</strong> at Government
+                            College of Engineering, Salem (2023–2027), maintaining <strong>8.58 CGPA</strong> while
+                            shipping real-world software.</p>
+                        <p>My world lives at the intersection of hardware understanding and software craftsmanship. I
+                            love crafting efficient, clean code and thrive in problem-solving environments.</p>
+                        <p>Goal: Land a challenging <strong>IT role</strong> where I can apply my skills, contribute to
+                            impactful products, and grow relentlessly as a software professional.</p>
+                    </div>
+
+                    <div class="about-counters">
+                        <div class="counter-card glass-card">
+                            <span class="counter-val gradient-text" data-target="8.58" data-decimal="2">0</span>
+                            <span class="counter-label">CGPA / 10</span>
+                        </div>
+                        <div class="counter-card glass-card">
+                            <span class="counter-val gradient-text" data-target="3" data-decimal="0">0</span>
+                            <span class="counter-label">Projects</span>
+                        </div>
+                        <div class="counter-card glass-card">
+                            <span class="counter-val gradient-text" data-target="5" data-decimal="0">0</span>
+                            <span class="counter-label">Achievements</span>
+                        </div>
+                        <div class="counter-card glass-card">
+                            <span class="counter-val gradient-text" data-target="2" data-decimal="0">0</span>
+                            <span class="counter-label">Certifications</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Timeline -->
+                <div class="edu-timeline reveal">
+                    <h3 class="timeline-head"><i class="fas fa-graduation-cap"></i> Education</h3>
+                    <div class="tl-item">
+                        <div class="tl-dot"></div>
+                        <div class="tl-line"></div>
+                        <div class="tl-card glass-card">
+                            <span class="tl-year">2023 – 2027</span>
+                            <h4>B.E. Electronics & Communication Engineering</h4>
+                            <p>Government College of Engineering, Salem</p>
+                            <div class="tl-tag">CGPA: 8.58 / 10</div>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot"></div>
+                        <div class="tl-line"></div>
+                        <div class="tl-card glass-card">
+                            <span class="tl-year">2022 – 2023</span>
+                            <h4>Higher Secondary (12th Grade)</h4>
+                            <p>Tamil Nadu State Board</p>
+                            <div class="tl-tag">91.6%</div>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot"></div>
+                        <div class="tl-card glass-card">
+                            <span class="tl-year">2020 – 2021</span>
+                            <h4>Secondary School (SSLC)</h4>
+                            <p>Tamil Nadu State Board</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ SKILLS ═══════════ -->
+    <section id="skills" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Expertise</span>
+                <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+                <p class="section-sub">A toolkit I've built through learning, building, and competing.</p>
+            </div>
+
+            <div class="skills-layout">
+                <!-- Skill Category -->
+                <div class="skill-cat glass-card reveal">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon"><i class="fas fa-terminal"></i></div>
+                        <h3>Programming Languages</h3>
+                    </div>
+                    <div class="chip-grid">
+                        <span class="chip">Java</span>
+                        <span class="chip">Python</span>
+                        <span class="chip">C++</span>
+                        <span class="chip">C</span>
+                    </div>
+                </div>
+
+                <!-- Web Development -->
+                <div class="skill-cat glass-card reveal">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon"><i class="fas fa-globe"></i></div>
+                        <h3>Web Development</h3>
+                    </div>
+                    <div class="chip-grid">
+                        <span class="chip">HTML5</span>
+                        <span class="chip">CSS3</span>
+                        <span class="chip">JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Database -->
+                <div class="skill-cat glass-card reveal">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon"><i class="fas fa-database"></i></div>
+                        <h3>Database & Tools</h3>
+                    </div>
+                    <div class="chip-grid">
+                        <span class="chip">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Core Subjects chips -->
+                <div class="skill-cat glass-card reveal skill-chips-cat">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon"><i class="fas fa-book-open"></i></div>
+                        <h3>Core CS Subjects</h3>
+                    </div>
+                    <div class="chip-grid">
+                        <span class="chip">OOP</span>
+                        <span class="chip">Data Structures</span>
+                        <span class="chip">Algorithms</span>
+                        <span class="chip">DBMS</span>
+                        <span class="chip">OS</span>
+                        <span class="chip">Computer Networks</span>
+                        <span class="chip">GIS / Geospatial</span>
+                        <span class="chip">IoT / Embedded</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ PROJECTS ═══════════ -->
+    <section id="projects" class="section">
+        <div class="section-orb section-orb-right"></div>
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Portfolio</span>
+                <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
+                <p class="section-sub">Handcrafted solutions demonstrating problem-solving and engineering depth.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="proj-card glass-card reveal">
+                    <div class="proj-top">
+                        <div class="proj-icon proj-icon-blue"><i class="fas fa-tint"></i></div>
+                        <span class="proj-tag">Full-Stack</span>
+                    </div>
+                    <div class="proj-scanline"></div>
+                    <h3 class="proj-title">Water Billing Management System</h3>
+                    <p class="proj-desc">A comprehensive digital platform to manage water billing records — tracks
+                        consumption, generates bills, manages accounts, and stores data with full CRUD operations.</p>
+                    <div class="proj-stack">
+                        <span>Java</span><span>MySQL</span><span>Swing</span>
+                    </div>
+                    <div class="proj-footer">
+                        <div class="proj-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="proj-card glass-card reveal">
+                    <div class="proj-top">
+                        <div class="proj-icon proj-icon-violet"><i class="fas fa-hospital"></i></div>
+                        <span class="proj-tag">Full-Stack</span>
+                    </div>
+                    <div class="proj-scanline"></div>
+                    <h3 class="proj-title">CareQ — Hospital Appointment Booking</h3>
+                    <p class="proj-desc">Smart appointment platform where patients register, search doctors by
+                        specialization, book slots, and receive instant confirmation — seamlessly designed for
+                        real-world use.</p>
+                    <div class="proj-stack">
+                        <span>React</span><span>Node.js</span><span>REST API</span>
+                    </div>
+                    <div class="proj-footer">
+                        <div class="proj-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 - Featured Winner -->
+                <div class="proj-card proj-featured glass-card reveal">
+                    <div class="proj-top">
+                        <div class="proj-icon proj-icon-gold"><i class="fas fa-map-marked-alt"></i></div>
+                        <span class="proj-tag proj-tag-gold">🏆 National Winner</span>
+                    </div>
+                    <div class="proj-scanline"></div>
+                    <div class="proj-winner-badge">
+                        <i class="fas fa-star"></i> IIT Bombay Award
+                    </div>
+                    <h3 class="proj-title">Geospatial Mapathon Project</h3>
+                    <p class="proj-desc">Award-winning geospatial mapping project for the <strong>IIT Bombay FOSSEE-AAI
+                            Mapathon 2025</strong> — involving spatial data analysis, geographic information systems,
+                        and collaborative mapping.</p>
+                    <div class="proj-stack">
+                        <span>GIS</span><span>FOSSEE</span><span>Geospatial Analysis</span><span>Remote Sensing</span>
+                    </div>
+                    <div class="proj-footer">
+                        <div class="proj-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ ACHIEVEMENTS ═══════════ -->
+    <section id="achievements" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Milestones</span>
+                <h2 class="section-title">Achievements <span class="gradient-text">&amp; Events</span></h2>
+                <p class="section-sub">Recognition and participation across competitive technical arenas.</p>
+            </div>
+
+            <div class="ach-grid">
+                <div class="ach-card ach-featured glass-card reveal">
+                    <div class="ach-icon-wrap ach-gold"><i class="fas fa-trophy"></i></div>
+                    <div class="ach-body">
+                        <span class="ach-badge ach-badge-gold">National Level</span>
+                        <h4>Winner — IIT Bombay FOSSEE-AAI Geospatial Mapathon 2025</h4>
+                        <p>Secured top position in a national-level geospatial mapping competition organized by IIT
+                            Bombay's FOSSEE team and AAI — beating teams from across India.</p>
+                    </div>
+                    <div class="ach-number">#1</div>
+                </div>
+
+                <div class="ach-card glass-card reveal">
+                    <div class="ach-icon-wrap ach-blue"><i class="fas fa-file-alt"></i></div>
+                    <div class="ach-body">
+                        <span class="ach-badge">Paper Presentation</span>
+                        <h4>Spintronics Paper — GCE Erode</h4>
+                        <p>Presented a technical paper on Spintronics and next-generation computing at GCE Erode's
+                            technical symposium.</p>
+                    </div>
+                </div>
+
+                <div class="ach-card glass-card reveal">
+                    <div class="ach-icon-wrap ach-cyan"><i class="fas fa-code"></i></div>
+                    <div class="ach-body">
+                        <span class="ach-badge">Coding Event</span>
+                        <h4>Coding Competition — GCE Bargur</h4>
+                        <p>Demonstrated algorithmic problem-solving skills in a competitive coding event at Government
+                            College of Engineering, Bargur.</p>
+                    </div>
+                </div>
+
+                <div class="ach-card glass-card reveal">
+                    <div class="ach-icon-wrap ach-violet"><i class="fas fa-microchip"></i></div>
+                    <div class="ach-body">
+                        <span class="ach-badge">Technical Events</span>
+                        <h4>Technical Participation — GCT Coimbatore</h4>
+                        <p>Participated in various technical events at Government College of Technology, Coimbatore,
+                            engaging with cutting-edge tech domains.</p>
+                    </div>
+                </div>
+
+                <div class="ach-card glass-card reveal">
+                    <div class="ach-icon-wrap ach-pink"><i class="fas fa-lightbulb"></i></div>
+                    <div class="ach-body">
+                        <span class="ach-badge">Hackathon</span>
+                        <h4>Smart India Hackathon 2025 — Internal Round</h4>
+                        <p>Collaborated in the SIH internal hackathon, building innovative solutions to real-world
+                            governmental challenges.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ CERTIFICATIONS ═══════════ -->
+    <section id="certifications" class="section">
+        <div class="section-orb"></div>
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Credentials</span>
+                <h2 class="section-title">Certifications <span class="gradient-text">&amp; Workshops</span></h2>
+                <p class="section-sub">Verified learning milestones from reputed platforms and institutes.</p>
+            </div>
+
+            <div class="cert-grid">
+                <div class="cert-card glass-card reveal">
+                    <div class="cert-ribbon">Certificate</div>
+                    <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                    <span class="cert-provider">NPTEL — IIT / IISc</span>
+                    <h4>Programming in Java</h4>
+                    <p>Covered OOP principles, data structures, exception handling, and multi-threading through the
+                        NPTEL platform.</p>
+                    <div class="cert-verify"><i class="fas fa-check-circle"></i> Verified</div>
+                </div>
+
+                <div class="cert-card glass-card reveal">
+                    <div class="cert-ribbon">Certificate</div>
+                    <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                    <span class="cert-provider">NPTEL — IIT / IISc</span>
+                    <h4>Programming, Data Structures &amp; Algorithms using Python</h4>
+                    <p>Completed certification covering Python programming, algorithmic thinking, and data structure
+                        implementations.</p>
+                    <div class="cert-verify"><i class="fas fa-check-circle"></i> Verified</div>
+                </div>
+
+                <div class="cert-card cert-workshop glass-card reveal">
+                    <div class="cert-ribbon cert-ribbon-pink">Workshop</div>
+                    <div class="cert-icon cert-icon-pink"><i class="fas fa-tools"></i></div>
+                    <span class="cert-provider">Workshop — Industry</span>
+                    <h4>Embedded Systems with IoT</h4>
+                    <p>Hands-on workshop on Embedded Systems and IoT — covering microcontrollers, sensors, wireless
+                        protocols, and connectivity.</p>
+                    <div class="cert-verify cert-verify-pink"><i class="fas fa-check-circle"></i> Attended</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ CONTACT ═══════════ -->
+    <section id="contact" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Get In Touch</span>
+                <h2 class="section-title">Contact <span class="gradient-text">Me</span></h2>
+                <p class="section-sub">Open to internships, collaborations, and exciting opportunities.</p>
+            </div>
+
+            <div class="contact-layout">
+                <!-- Info -->
+                <div class="contact-info reveal">
+                    <h3 class="contact-info-title">Let's build something great together.</h3>
+                    <p class="contact-info-sub">I'm currently looking for new opportunities. Whether you have a project,
+                        a question, or just want to say hi — my inbox is always open.</p>
+
+                    <div class="contact-cards">
+                        <a href="tel:+919486882167" class="contact-link glass-card">
+                            <div class="cl-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <span class="cl-type">Phone</span>
+                                <span class="cl-val">+91 94868 82167</span>
+                            </div>
+                        </a>
+                        <a href="mailto:vimushalan@gmail.com" class="contact-link glass-card">
+                            <div class="cl-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <span class="cl-type">Email</span>
+                                <span class="cl-val">vimushalan@gmail.com</span>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/vimushalan-r-8b1b272a1" target="_blank" rel="noopener"
+                            class="contact-link glass-card">
+                            <div class="cl-icon"><i class="fab fa-linkedin"></i></div>
+                            <div>
+                                <span class="cl-type">LinkedIn</span>
+                                <span class="cl-val">vimushalan-r</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="contact-socials">
+                        <a href="https://github.com/vimushalan" target="_blank" rel="noopener" aria-label="GitHub"
+                            class="cs-btn"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/vimushalan-r-8b1b272a1" target="_blank" rel="noopener"
+                            aria-label="LinkedIn" class="cs-btn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="mailto:vimushalan@gmail.com" aria-label="Email" class="cs-btn"><i
+                                class="fas fa-envelope"></i></a>
+                        <a href="tel:+919486882167" aria-label="Phone" class="cs-btn"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form class="contact-form glass-card reveal" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="e.g. John Doe" required />
+                        </div>
+                        <div class="form-field">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" placeholder="e.g. john@example.com" required />
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6"
+                            placeholder="Tell me about your project or opportunity..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit magnetic">
+                        <span class="submit-bg"></span>
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Send Message</span>
+                    </button>
+                    <p class="form-status" id="formStatus"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-logo">VR<span class="footer-dot">.</span></span>
+                <p>Building at the frontier of ECE &amp; Software.</p>
+            </div>
+            <div class="footer-center">
+                <p>© 2026 <strong>VIMUSHALAN R</strong>. All Rights Reserved.</p>
+                <p class="footer-love">Crafted with <span class="heart">♥</span> and countless cups of coffee.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+                <a href="resume.pdf" download>Resume</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════ CHATBOT ═══════════ -->
+    <div class="chatbot-container glass-card" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="cb-avatar">
+                <div class="cb-avatar-glow"></div>
+                <span>VR</span>
+            </div>
+            <div class="cb-title">
+                <h4>Vimushalan R</h4>
+                <p>Available for chat</p>
+            </div>
+            <button class="cb-close" id="cbClose" aria-label="Close chat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="cbMessages">
+            <div class="cb-msg cb-msg-bot">
+                <div class="cb-bubble">Hello! I'm Vimushalan's virtual assistant. How can I help you today?</div>
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" id="cbInput" placeholder="Type your message..." />
+            <button id="cbSend" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle -->
+    <button class="chatbot-toggle magnetic" id="cbToggle" aria-label="Open chat">
+        <span class="cb-toggle-bg"></span>
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
